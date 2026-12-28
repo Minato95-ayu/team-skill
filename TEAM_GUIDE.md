@@ -1,0 +1,125 @@
+# Team Skill — Guide (kaise kaam karta hai)
+
+> **Short me:** `team-skill/TEAM_PROMPT.md` kholo, usme apna idea likho, aur poori file kisi bhi AI agent ko ek baar bhej do — wo turant kaam shuru kar dega. Ya `team-skill/SKILL.md` + `roster.md` attach kar do.
+
+## 1. Ek line me
+
+Idea do -> team 8 sawaal ek saath poochti hai (ya "tum decide karo" pe khud assumptions likh leti hai) -> research -> free tools choose -> market feedback -> architecture + plan -> chhota working version bana ke test -> QA + security -> fix (max 3 rounds) -> `.team/report.md` + "keep / change / remove / add?" -> tumhara jawab tasks me badal ke sirf wahi dobara + purane tests dobara.
+
+## 2. Is folder ki files
+
+| File | Kaam |
+|---|---|
+| `team-skill/SKILL.md` | Core skill — START, A ASK, B BUILD (+ FREE FIRST), C SHOW, D CHANGE |
+| `team-skill/roster.md` | 111 roles (1-101 + Free-First 102-111) aur kaun sa role kaun nibhayega |
+| `team-skill/TEAM_PROMPT.md` | All-in-one prompt — kisi bhi AI agent ko ek baar dene ke liye (rules + order + 111 roles + proof format, sab andar) |
+| `TEAM_GUIDE.md` | Ye guide |
+
+## 3. Kaun sa role kaun nibhata hai
+
+Ye sab "hats" (roles) hain — agar agent ke paas alag subagents nahi hain to **Lead khud sab roles ek-ek karke** nibhayega. Agar subagents hain to aise baant do:
+
+- **Lead** = main session -> roles 1-4
+- **scout** -> 5-7
+- **research-web** -> 8-16 + Free-First 102-111
+- **research-papers** -> 17-20
+- **research-github** -> 21-27 + Free-First 102-111
+- **market** -> 28-37 (simulated opinions — asli users nahi)
+- **architect** -> 38-44
+- **planner** -> 43-52
+- **coder-junior / coder-senior** -> 53-78 (UI, frontend, backend, code quality)
+- **reviewer** -> 58, 60, 77 + code quality checks
+- **qa** -> 79-88
+- **security** -> 89-96
+- **finish (meeting)** -> 97-101
+
+Free-First roles 102-111 ke liye alag agent file nahi chahiye — `research-web` / `research-github` hi ye roles bhi nibha lenge.
+
+## 4. Poora flow (step by step)
+
+| Step | Roles | Kya hota hai | File |
+|---|---|---|---|
+| A. ASK | 1 | 8 sawaal ek message me, phir wait | — |
+| B1. Scout | 5-7 | D-drive (agar path diya ho), GitHub, old code reuse check | `.team/research.md` |
+| B2. Research | 8-27 | Official docs, web, Wikipedia, competitors, fact-check (2 sources per key claim), videos, papers, GitHub repos (license, health, install scripts, sandbox test) | `.team/research.md` |
+| B3. Free-First | 102-111 | Har need ka tool/API/service list -> built-in > open source > free tier > self-host; license, limits, health check; chhota trial; decision | `.team/choices.md` |
+| B4. Market | 28-37 | 10 simulated users ki top requests/complaints | `.team/market.md` |
+| B5. Architect | 38-44 | Stack, data model, API, risks (choices.md use karke) | `.team/architecture.md` |
+| B6. Planner | 43-52 | Task list; Task 1 = smallest working version; har task ka test/proof | `.team/plan.md` |
+| B7. Build loop | 53-78 | Ek time pe ek task: code -> review -> test -> done (proof ke saath) | code + `.team/plan.md` |
+| B8. QA | 79-88 | Unit, integration, E2E, regression, bad input, edge, concurrency, load, install, user journey | `.team/qa.md` |
+| B9. Security | 89-96 | Secrets, login attacks, injection, XSS/CSRF, access control, dependencies, rate limits, data privacy | `.team/security.md` |
+| B10. Fix | 97-99 | Bug rank -> fix -> saare purane tests dobara (max 3 rounds) | `.team/fixes.md` |
+| C. SHOW | 100-101 | Report + "keep, change, remove, add?" | `.team/report.md` |
+| D. CHANGE | Lead | Sirf boli hui cheezein dobara + old tests | updated files |
+
+## 5. Har `.team/` file me kya likha hota hai
+
+- `assumptions.md` — idea, user, platform, must-haves, NOT-have, data, stack, budget, aur "tum decide karo" wale answers.
+- `research.md` — har finding ke saath source URL; key claim pe 2 sources.
+- `choices.md` — table:
+
+  | Need | Choice | Backup | Cost after free limit | Proof (official URL + date) |
+  |---|---|---|---|---|
+
+- `market.md` — top 5 requests, top 3 complaints, kya cut karna hai.
+- `architecture.md` — stack, data model, API, risks.
+- `plan.md` — task list (goal, files, test/proof, status). Task 1 = smallest working version.
+- `qa.md` — jo test sach me chalaye + real output; baaki "not checked".
+- `security.md` — 8 checks ka result.
+- `fixes.md` — bug rank, fix, retest result (max 3 rounds).
+- `report.md` — kaise chalana hai, kya works (proof ke saath), kya fail hua, kya check nahi hua, **aaj ki date pe current status** (kya sach me chal raha hai, kya pending/fail), assumptions, tools + free limits.
+
+## 6. Rules jo team kabhi nahi todti
+
+1. **Jhooth aur hallucination nahi — hamesha active.** Guess ko fact mat bolo. Jo verify nahi kiya wo "not checked"; na pata ho to "I don't know" bolo aur check karo ya poocho. Har number/date/price/limit ka asli source do (file, command output, ya URL + date).
+2. **Proof ke bina "done" nahi.** Test chala ke real output dikhao, warna "not checked" likho. Har step pe sach status batao: done (proof ke saath) / chal raha hai / pending / fail, aur aage kya karna hai.
+3. **Ek time pe ek task.**
+4. **Pehle smallest working version**, test karo, phir features.
+5. **Free first:** built-in > open source > free tier > paid. Fit aur safety dekho, sirf price nahi. Official page + date likho.
+6. **Sirf in cases me poocho:** paisa/card, file delete, merge/deploy, password/API key, ya sach me blocked. Baaki simple option choose karke `assumptions.md` me likho.
+7. **Fix max 3 rounds;** har fix ke baad saare purane tests dobara.
+8. **Token guard:** sirf zaroori files padho.
+9. **Merge, deploy, paisa, delete** — bina pooche kabhi nahi.
+
+## 7. Low-level agent se bhi company-level kaam — kam token, fast
+
+**Asli funda:** quality model ki "akal" se nahi, **gates** se aati hai. 111 roles ka matlab 111 agents nahi — ye checklists hain jo ek hi agent (chhota/weak model bhi) ek-ek karke nibhata hai. Har gate pe proof maango, to galti pakdi jaati hai.
+
+| Kya | Rule (files me already add hai) |
+|---|---|
+| **Kam roles** | Sirf project ke liye zaroori roles chalao; baaki report me "skipped + why" likho. Jaise CLI app me UI roles skip. |
+| **Kam token** | Token guard: current role ko sirf zaroori files padhni hain. Findings `.team/` me likho aur aage wahi file padho — bade files/context ko baar-baar mat ghaseeto. `.team/` files chhoti: bullets/tables, har role ~10 lines, claim ke saath URL. |
+| **Chat chhota** | Har step pe 1-2 line: kya hua, sach status (done/run/pending/fail), aage kya. Poori file chat me dump mat karo — sirf path do. |
+| **Fast** | Ek chhota task = ek feature ya ek file + uska test. Bade task ko todo. Sirf independent research roles (scout, web, papers, github) parallel; build hamesha ek-ek karke. |
+| **Company-level** | Definition of Done = code + real test output + `plan.md` me proof line. Review → QA → Security → fix (max 3 rounds) → exact report — ye gates skip nahi hote. |
+| **Low model ki galti** | Har role ka ek hi kaam, exact output file, proof format. Confusion pe simplest option chuno, `assumptions.md` me likho, aage badho. |
+| **Fix limit** | 3 rounds ke baad bhi fail ho to "failed" likho aur aage badho — loop me mat phaso. |
+
+## 8. Kisi bhi AI agent ko kaise do (2 aasan tareeke)
+
+**Tareeka 1 — sabse aasan (kisi bhi agent ke liye, bas paste/attach):**
+
+1. `team-skill/TEAM_PROMPT.md` kholo.
+2. `## MY IDEA` ke neeche `<write your idea here>` ki jagah apna idea likho.
+3. Poori file copy karke agent ko bhej do, ya file attach kar do.
+4. Agent turant Phase A (8 sawaal) se shuru karega. Jawab do, ya pehle se "AUTO" likh do to bina ruke kaam shuru kar dega.
+5. Beech me file edit/command ki permission maange to padh ke allow karo.
+6. End me `.team/report.md` padho, phir batao: **keep / change / remove / add**.
+
+**Tareeka 2 — skill style (agar agent files padh sakta hai):**
+
+- `team-skill/` folder (SKILL.md + roster.md) agent ko do, saath me idea likho.
+- Ya apne agent ke skills folder me `team-skill` folder copy kar do, phir bolo: `"team skill se ye idea banao: ..."`.
+
+**Low model / weak agent ke liye tips:**
+
+- Ek baar me ek task do; proof maango.
+- Rules bhoolne lage to reply karo: `"Follow TEAM_PROMPT.md rules: one task, real proof, then next."`
+- Bina file/terminal tools ke wo code chala ke test nahi kar sakta — "works" ka proof nahi de sakta. Isliye tool-capable agent use karo; model chhota ho to bhi chalega.
+
+## 9. Sach (honest notes)
+
+- Ye setup abhi run karke test nahi hua. Pehla project chhota do. Jahan atke ya error aaye, wo paste karo — usi hisaab se skill sudharenge.
+- Free tiers badalte rehte hain -> har project me official page se dobara check hota hai (choices.md me URL + date).
+- Agent ka kharcha uspe depend karta hai. Bilkul free/local chahiye to Ollama jaise local model ke saath tool-capable agent use karo (web search/file tools alag se jodne padte hain).
