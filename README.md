@@ -11,6 +11,8 @@ Built and maintained by **Ayush Kaushik** ([@Minato95-ayu](https://github.com/Mi
 | `.agents/skills/team/SKILL.md` | The core skill: START, A. ASK, B. BUILD (+ FREE FIRST), C. SHOW, D. CHANGE |
 | `.agents/skills/team/roster.md` | All 111 roles (1-101 + Free-First 102-111) and which agent plays them |
 | `.agents/skills/team/TEAM_PROMPT.md` | All-in-one copy-paste prompt for any AI agent |
+| `.agents/skills/code-check/SKILL.md` | Fast recheck of existing code: fast tools first, tests, then only flagged + changed code |
+| `.agents/skills/ui-ux/SKILL.md` | UI design + check: style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
 | `TEAM_GUIDE.md` | Simple guide: how the team works and how to hand it to an agent (Hinglish) |
 
 ## Quick start (any AI agent)
@@ -37,6 +39,49 @@ The skill lives in the neutral `.agents/skills/team/` folder.
 - **C. SHOW** — `.team/report.md`: how to run it, what works (with proof), what failed, what was not checked, current status, assumptions. Then it asks: keep, change, remove, add?
 - **D. CHANGE** — your feedback becomes tasks; only those are redone, and old tests run again.
 
+## Extra skills
+
+### `code-check` — fast recheck of existing code
+
+Say: `code-check skill se is project ko check karo` (or: "use the code-check skill on this project").
+
+1. Run `git status` — check only changed files; whole project only if asked.
+2. Fast tools first (whichever fits the language): `ruff check .`, `npx @biomejs/biome check .`, `gitleaks dir .`, `semgrep scan --config auto`, `npm audit`, `pip-audit`.
+3. Run existing tests.
+4. Then read only the flagged and changed code: logic bugs, missing error handling, duplicate or unused code, slow loops and queries.
+5. Report: `severity | file:line | problem | proof | fix`.
+6. Fix only after you say yes. One fix, then rerun tests.
+Missing tool = write "not checked". Never says "no bugs".
+
+### `ui-ux` — design and check UI
+
+Say: `ui-ux skill se login screen banao` (or: "use the ui-ux skill for the login screen").
+
+1. Ask who uses it, on which device, and which mood — then pick one style.
+2. Reuse shadcn/ui before writing components.
+3. Colors: 60% background, 30% surface, 10% accent. Text contrast 4.5:1+.
+   - Light: bg `#F8FAFC`, text `#0F172A`, button `#2563EB` with white text
+   - Dark: bg `#0A0A0A`, text `#F5F5F5`, button `#DC2626` with white text
+4. Motion only when it helps. Respect `prefers-reduced-motion`.
+5. 3D only if the product needs it. Lazy-load it, give a 2D fallback, test on a low-end phone.
+6. Check: mobile width, keyboard use, empty / loading / error states.
+
+### Repos and licenses (checked 2026-12-28 via GitHub API)
+
+| Job | Repo | License / note |
+|---|---|---|
+| Python check | `astral-sh/ruff` | MIT |
+| JS/TS check | `biomejs/biome` | Apache-2.0 |
+| Leaked secrets | `gitleaks/gitleaks` | MIT |
+| Security patterns | `semgrep/semgrep` | Engine LGPL-2.1; rules have their own licenses |
+| UI components | `shadcn-ui/ui` | MIT (also ships its own agent skill) |
+| Animation components | `DavidHDev/react-bits` | MIT + Commons Clause: use in apps/products, do not sell or redistribute the components themselves |
+| 3D | `mrdoob/three.js`, `pmndrs/react-three-fiber` | MIT |
+| Motion | `motiondivision/motion` | MIT |
+| Colors | `radix-ui/colors`, `argyleink/open-props` | MIT |
+
+Always open a repo's `LICENSE` file yourself before shipping.
+
 ## Rules the team never breaks
 
 - **Truth always:** no lying, no hallucination, no guess presented as fact. Unchecked = "not checked".
@@ -53,4 +98,4 @@ The skill lives in the neutral `.agents/skills/team/` folder.
 
 ## Status
 
-First version. Not yet fully run-tested on a real project — start with a small one and share the errors / `report.md` to improve it.
+First version. None of the three skills (`team`, `code-check`, `ui-ux`) has been run-tested on a real project yet — start with a small one and share the errors / `report.md` to improve them.

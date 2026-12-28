@@ -13,6 +13,8 @@ Idea do -> team 8 sawaal ek saath poochti hai (ya "tum decide karo" pe khud assu
 | `.agents/skills/team/SKILL.md` | Core skill — START, A ASK, B BUILD (+ FREE FIRST), C SHOW, D CHANGE |
 | `.agents/skills/team/roster.md` | 111 roles (1-101 + Free-First 102-111) aur kaun sa role kaun nibhayega |
 | `.agents/skills/team/TEAM_PROMPT.md` | All-in-one prompt — kisi bhi AI agent ko ek baar dene ke liye (rules + order + 111 roles + proof format, sab andar) |
+| `.agents/skills/code-check/SKILL.md` | Purana code jaldi recheck — fast tools pehle, phir sirf flagged + badla hua code |
+| `.agents/skills/ui-ux/SKILL.md` | UI design + check — style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
 | `TEAM_GUIDE.md` | Ye guide |
 | `README.md` | GitHub repo ka parichay + quick start |
 
@@ -124,3 +126,50 @@ Free-First roles 102-111 ke liye alag agent file nahi chahiye — `research-web`
 - Ye setup abhi run karke test nahi hua. Pehla project chhota do. Jahan atke ya error aaye, wo paste karo — usi hisaab se skill sudharenge.
 - Free tiers badalte rehte hain -> har project me official page se dobara check hota hai (choices.md me URL + date).
 - Agent ka kharcha uspe depend karta hai. Bilkul free/local chahiye to Ollama jaise local model ke saath tool-capable agent use karo (web search/file tools alag se jodne padte hain).
+
+## 10. Extra skills: `code-check` aur `ui-ux`
+
+**`code-check`** — purana code jaldi recheck:
+
+```
+code-check skill se is project ko check karo
+```
+
+1. `git status` -> sirf badli hui files check karo; poora project tabhi jab bolo.
+2. Fast tools pehle (jo language pe fit ho): `ruff check .` / `npx @biomejs/biome check .` / `gitleaks dir .` / `semgrep scan --config auto` / `npm audit` / `pip-audit`.
+3. Existing tests chalao.
+4. Ab sirf flagged + badla hua code padho: logic bugs, missing error handling, duplicate/unused code, slow loops aur queries.
+5. Report: `severity | file:line | problem | proof | fix`.
+6. Fix sirf "yes" bolne ke baad; ek fix, phir tests dobara.
+Tool missing = "not checked". Kabhi "no bugs" nahi bolega.
+
+**`ui-ux`** — UI banao aur check karo:
+
+```
+ui-ux skill se login screen banao
+```
+
+1. Poochho: kaun use karega, kaun sa device, kaisa mood -> ek style chuno.
+2. Component likhne se pehle shadcn/ui reuse karo.
+3. Colors: 60% background, 30% surface, 10% accent; text contrast 4.5:1+.
+   - Light: bg `#F8FAFC`, text `#0F172A`, button `#2563EB` + white text
+   - Dark: bg `#0A0A0A`, text `#F5F5F5`, button `#DC2626` + white text
+4. Motion sirf tab jab madad kare; `prefers-reduced-motion` respect karo.
+5. 3D sirf tab jab product ko zaroorat ho; lazy-load, 2D fallback, low-end phone pe test.
+6. Check: mobile width, keyboard use, empty / loading / error states.
+
+**Repos + license (2026-12-28 ko GitHub API se check kiya):**
+
+| Kaam | Repo | License / dhyan |
+|---|---|---|
+| Python check | `astral-sh/ruff` | MIT |
+| JS/TS check | `biomejs/biome` | Apache-2.0 |
+| Leaked secrets | `gitleaks/gitleaks` | MIT |
+| Security patterns | `semgrep/semgrep` | Engine LGPL-2.1; rules ka license alag |
+| UI components | `shadcn-ui/ui` | MIT (apni agent skill bhi deta hai) |
+| Animation components | `DavidHDev/react-bits` | MIT + Commons Clause: app/product me use karo, components ko bechna/redistribute mat karo |
+| 3D | `mrdoob/three.js`, `pmndrs/react-three-fiber` | MIT |
+| Motion | `motiondivision/motion` | MIT |
+| Colors | `radix-ui/colors`, `argyleink/open-props` | MIT |
+
+Use karne se pehle repo ki `LICENSE` file khud ek baar dekh lo.
