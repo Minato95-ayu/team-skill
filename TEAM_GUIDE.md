@@ -1,6 +1,6 @@
 # Team Skill — Guide (kaise kaam karta hai)
 
-> **Short me:** `team-skill/TEAM_PROMPT.md` kholo, usme apna idea likho, aur poori file kisi bhi AI agent ko ek baar bhej do — wo turant kaam shuru kar dega. Ya `team-skill/SKILL.md` + `roster.md` attach kar do.
+> **Short me:** `.agents/skills/team/TEAM_PROMPT.md` kholo, usme apna idea likho, aur poori file kisi bhi AI agent ko ek baar bhej do — wo turant kaam shuru kar dega. Ya `.agents/skills/team/SKILL.md` + `roster.md` attach kar do.
 
 ## 1. Ek line me
 
@@ -10,10 +10,11 @@ Idea do -> team 8 sawaal ek saath poochti hai (ya "tum decide karo" pe khud assu
 
 | File | Kaam |
 |---|---|
-| `team-skill/SKILL.md` | Core skill — START, A ASK, B BUILD (+ FREE FIRST), C SHOW, D CHANGE |
-| `team-skill/roster.md` | 111 roles (1-101 + Free-First 102-111) aur kaun sa role kaun nibhayega |
-| `team-skill/TEAM_PROMPT.md` | All-in-one prompt — kisi bhi AI agent ko ek baar dene ke liye (rules + order + 111 roles + proof format, sab andar) |
+| `.agents/skills/team/SKILL.md` | Core skill — START, A ASK, B BUILD (+ FREE FIRST), C SHOW, D CHANGE |
+| `.agents/skills/team/roster.md` | 111 roles (1-101 + Free-First 102-111) aur kaun sa role kaun nibhayega |
+| `.agents/skills/team/TEAM_PROMPT.md` | All-in-one prompt — kisi bhi AI agent ko ek baar dene ke liye (rules + order + 111 roles + proof format, sab andar) |
 | `TEAM_GUIDE.md` | Ye guide |
+| `README.md` | GitHub repo ka parichay + quick start |
 
 ## 3. Kaun sa role kaun nibhata hai
 
@@ -100,7 +101,7 @@ Free-First roles 102-111 ke liye alag agent file nahi chahiye — `research-web`
 
 **Tareeka 1 — sabse aasan (kisi bhi agent ke liye, bas paste/attach):**
 
-1. `team-skill/TEAM_PROMPT.md` kholo.
+1. `.agents/skills/team/TEAM_PROMPT.md` kholo.
 2. `## MY IDEA` ke neeche `<write your idea here>` ki jagah apna idea likho.
 3. Poori file copy karke agent ko bhej do, ya file attach kar do.
 4. Agent turant Phase A (8 sawaal) se shuru karega. Jawab do, ya pehle se "AUTO" likh do to bina ruke kaam shuru kar dega.
@@ -109,8 +110,8 @@ Free-First roles 102-111 ke liye alag agent file nahi chahiye — `research-web`
 
 **Tareeka 2 — skill style (agar agent files padh sakta hai):**
 
-- `team-skill/` folder (SKILL.md + roster.md) agent ko do, saath me idea likho.
-- Ya apne agent ke skills folder me `team-skill` folder copy kar do, phir bolo: `"team skill se ye idea banao: ..."`.
+- Is repo me skill neutral folder `.agents/skills/team/` me rakhi hai (SKILL.md + roster.md). Agar tumhara agent `.agents/skills/` folder padhta hai to repo clone karo (ya folder apne project me copy karo) aur bolo: `"Use the team skill: <idea>"`.
+- Ya `.agents/skills/team/` folder (SKILL.md + roster.md) agent ko attach kar do, saath me idea likho.
 
 **Low model / weak agent ke liye tips:**
 
