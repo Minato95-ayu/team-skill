@@ -13,6 +13,9 @@ Built and maintained by **Ayush Kaushik** ([@Minato95-ayu](https://github.com/Mi
 | `.agents/skills/team/TEAM_PROMPT.md` | All-in-one copy-paste prompt for any AI agent |
 | `.agents/skills/code-check/SKILL.md` | Fast recheck of existing code: fast tools first, tests, then only flagged + changed code |
 | `.agents/skills/ui-ux/SKILL.md` | UI design + check: style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
+| `.agents/skills/deep-project/SKILL.md` | For hard or research-level projects: define, prior work, 3 approaches, riskiest test first, save learnings |
+| `kb.py` | Offline local knowledge search (SQLite FTS5, no API calls): `add` + `find` |
+| `knowledge/` | Trusted notes (`.md` / `.txt`) — 5-10 good sources per project |
 | `TEAM_GUIDE.md` | Simple guide: how the team works and how to hand it to an agent (Hinglish) |
 
 ## Quick start (any AI agent)
@@ -66,6 +69,34 @@ Say: `ui-ux skill se login screen banao` (or: "use the ui-ux skill for the login
 5. 3D only if the product needs it. Lazy-load it, give a 2D fallback, test on a low-end phone.
 6. Check: mobile width, keyboard use, empty / loading / error states.
 
+### `deep-project` — hard or research-level projects
+
+Say: `deep-project skill use karo. Problem: <your problem>`.
+
+1. Define: problem, success as a number, limits.
+2. Search knowledge first: `python kb.py find <words>`
+3. Prior work: papers, repos, products. Before saying "new" or "world first", list the closest 5 and the exact difference. If unsure, say "not verified".
+4. Give 3 approaches. For each: why it could fail. Pick one.
+5. Test the riskiest part first, in the smallest experiment.
+6. Build in small steps, each with a test and a measurement.
+7. Save what you learned to `knowledge/<topic>.md` with source and date.
+
+Low cost: cheap model for search, code and tests. Strong model only for steps 1, 4, and bugs that failed twice. Send only needed lines, not whole files.
+
+### `kb.py` — local knowledge search
+
+Free, offline, no API calls (Python 3 + SQLite FTS5):
+
+```
+python kb.py add knowledge
+python kb.py find leader election
+```
+
+- `kb.db` is local and gitignored; `add` rebuilds it from scratch, so edited or deleted notes never leave stale text behind.
+- Reads only `.md` and `.txt` — convert PDFs to text first.
+- **Knowledge sources:** free or self-bought books only (OpenStax, authors' free online books — check the license; no pirated copies), arXiv papers, official docs. Keep 5-10 good sources for the project you are working on, not "all book knowledge".
+- Save learnings as `knowledge/<topic>.md` with the source URL and date.
+
 ### Repos and licenses (checked 2026-12-28 via GitHub API)
 
 | Job | Repo | License / note |
@@ -98,4 +129,4 @@ Always open a repo's `LICENSE` file yourself before shipping.
 
 ## Status
 
-First version. None of the three skills (`team`, `code-check`, `ui-ux`) has been run-tested on a real project yet — start with a small one and share the errors / `report.md` to improve them.
+First version. The four skills (`team`, `code-check`, `ui-ux`, `deep-project`) have not been run-tested on a real project yet — start with a small one and share the errors / `report.md` to improve them. `kb.py` was tested on sample notes (`add`, `find`, rebuild after edit — passed).

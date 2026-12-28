@@ -15,6 +15,9 @@ Idea do -> team 8 sawaal ek saath poochti hai (ya "tum decide karo" pe khud assu
 | `.agents/skills/team/TEAM_PROMPT.md` | All-in-one prompt — kisi bhi AI agent ko ek baar dene ke liye (rules + order + 111 roles + proof format, sab andar) |
 | `.agents/skills/code-check/SKILL.md` | Purana code jaldi recheck — fast tools pehle, phir sirf flagged + badla hua code |
 | `.agents/skills/ui-ux/SKILL.md` | UI design + check — style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
+| `.agents/skills/deep-project/SKILL.md` | Mushkil / research-level projects — define, prior work, 3 approaches, riskiest test pehle, learnings save |
+| `kb.py` | Offline local knowledge search (SQLite FTS5, koi API call nahi): `add` + `find` |
+| `knowledge/` | Tumhare bharose ke notes (`.md` / `.txt`) — har project ke 5-10 acche sources |
 | `TEAM_GUIDE.md` | Ye guide |
 | `README.md` | GitHub repo ka parichay + quick start |
 
@@ -173,3 +176,37 @@ ui-ux skill se login screen banao
 | Colors | `radix-ui/colors`, `argyleink/open-props` | MIT |
 
 Use karne se pehle repo ki `LICENSE` file khud ek baar dekh lo.
+
+## 11. Mushkil projects: `deep-project` skill + local knowledge (`kb.py`)
+
+**Funda:** skill model ka IQ nahi badha sakti. Behtar result sahi knowledge aur jaanch (proof) se aata hai.
+
+**`deep-project`** — hard ya research-level projects ke liye:
+
+```
+deep-project skill use karo. Problem: <tumhari problem>
+```
+
+1. Define: problem, success ek number me, limits.
+2. Pehle knowledge search karo: `python kb.py find <words>`
+3. Prior work: papers, repos, products. "new" ya "world first" bolne se pehle closest 5 aur exact difference list karo. Pakka na ho to "not verified" likho.
+4. 3 approaches do; har ek ka "why it could fail" likho; ek chuno.
+5. Sabse risky part pehle test karo — sabse chhote experiment me.
+6. Chhote steps me banao, har step ka test + measurement.
+7. Jo seekha wo `knowledge/<topic>.md` me source + date ke saath save karo.
+
+Kam kharcha: search, code, tests ke liye sasta model; strong model sirf steps 1, 4 aur un bugs ke liye jo 2 baar fail ho chuke hain. Sirf zaroori lines bhejo, poori files nahi.
+
+**`kb.py`** — apni local knowledge search (free, offline, koi API call nahi):
+
+```
+python kb.py add knowledge
+python kb.py find leader election
+```
+
+- `kb.db` local hai aur `.gitignore` me hai — `add` har baar scratch se rebuild karta hai, to edit/delete ki hui notes ka purana text nahi bachta.
+- Script sirf `.md` aur `.txt` padhti hai — PDF ko pehle text me badalna hoga.
+- **Knowledge kahan se:** sirf free ya khud kharidi hui books (OpenStax, authors ki free online books — license dekh ke; pirated copy nahi), arXiv papers, official docs. "Saari book knowledge" nahi — jis project pe kaam ho uske 5-10 acche sources.
+- Jo seekha wo `knowledge/<topic>.md` me source URL + date ke saath likho.
+
+**Test note:** `kb.py` sample notes pe chala ke test kiya (add, find, edit ke baad rebuild — sab pass). Pehle Windows pe BOM wali UTF-8 file padhne pe print crash hota tha (`UnicodeEncodeError`); fix kiya — ab file `utf-8-sig` se padhti hai aur output safe hai.
