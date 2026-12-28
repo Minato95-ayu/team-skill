@@ -14,6 +14,10 @@ Built and maintained by **Ayush Kaushik** ([@Minato95-ayu](https://github.com/Mi
 | `.agents/skills/code-check/SKILL.md` | Fast recheck of existing code: fast tools first, tests, then only flagged + changed code |
 | `.agents/skills/ui-ux/SKILL.md` | UI design + check: style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
 | `.agents/skills/deep-project/SKILL.md` | For hard or research-level projects: define, prior work, 3 approaches, riskiest test first, save learnings |
+| `.agents/skills/video-style-blueprint/SKILL.md` | Study reference clips frame by frame -> write `STYLE_BLUEPRINT.md` (camera, easing, lighting, pacing, hook timing, sound) once per style, reuse forever |
+| `.agents/skills/video-3d-cartoon/SKILL.md` | Make a 3D-looking cartoon video with pure code: Remotion + Three.js world, rigged characters, lip-sync, cameras, VFX, captions |
+| `.agents/skills/video-voice-sound/SKILL.md` | Human-like free voice-over (Edge-TTS / Kokoro / Chatterbox on free T4), word timings, hook-motif music, meme SFX, -14 LUFS mix |
+| `.agents/skills/video-render-check/SKILL.md` | Inspect your own render before the user sees it: stills, contact sheets, black/freeze scans, loudness, real QA numbers |
 | `kb.py` | Offline local knowledge search (SQLite FTS5, no API calls): `add` + `find` |
 | `knowledge/` | Trusted notes (`.md` / `.txt`) — 5-10 good sources per project |
 | `TEAM_GUIDE.md` | Simple guide: how the team works and how to hand it to an agent (Hinglish) |
@@ -122,6 +126,19 @@ Always open a repo's `LICENSE` file yourself before shipping.
 - **Fix rounds: max 3,** then mark as failed in the report.
 - **Low token use:** short `.team/` files (~10 lines per role), 1-2 line chat replies, only needed files are read.
 - **Company-level comes from gates** (review, QA, security, fix loop, exact report), not from model size — the same model plays every role.
+
+### Video skills — how a video gets made
+
+```
+references/ (2-3 clips) -> video-style-blueprint -> STYLE_BLUEPRINT.md  (once per style)
+script + voiceover -> video-voice-sound (voice + words.json + mouth curve + music + SFX)
+                   -> video-3d-cartoon (scene, characters, shots, captions, render)
+                   -> video-render-check (stills, sheets, black/freeze/loudness QA) -> final mp4
+update STYLE_BLUEPRINT.md with what worked -> next video is faster
+```
+
+Say: `use video-3d-cartoon skill: make a 45 s 3D cartoon pilot about <topic>, Hinglish comedy`.
+Engine tested in our pilot (see `muse` project): Remotion + three.js headless render works on a CPU-only PC and on GitHub Actions.
 
 ## Output files (`.team/`)
 
