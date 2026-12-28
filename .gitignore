@@ -1,2 +1,7 @@
 kb.db
 __pycache__/
+.env
+.env.*
+.team/
+knowledge/*
+!knowledge/README.md
