@@ -16,6 +16,7 @@ Idea do -> team 8 sawaal ek saath poochti hai (ya "tum decide karo" pe khud assu
 | `.agents/skills/code-check/SKILL.md` | Purana code jaldi recheck — fast tools pehle, phir sirf flagged + badla hua code |
 | `.agents/skills/ui-ux/SKILL.md` | UI design + check — style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
 | `.agents/skills/deep-project/SKILL.md` | Mushkil / research-level projects — define, prior work, 3 approaches, riskiest test pehle, learnings save |
+| `.agents/skills/free-compute/SKILL.md` | Free CPU/GPU/TPU/VPS chunta hai — official page se limits check karke |
 | `kb.py` | Offline local knowledge search (SQLite FTS5, koi API call nahi): `add` + `find` |
 | `knowledge/` | Tumhare bharose ke notes (`.md` / `.txt`) — har project ke 5-10 acche sources |
 | `TEAM_GUIDE.md` | Ye guide |
@@ -210,3 +211,29 @@ python kb.py find leader election
 - Jo seekha wo `knowledge/<topic>.md` me source URL + date ke saath likho.
 
 **Test note:** `kb.py` sample notes pe chala ke test kiya (add, find, edit ke baad rebuild — sab pass). Pehle Windows pe BOM wali UTF-8 file padhne pe print crash hota tha (`UnicodeEncodeError`); fix kiya — ab file `utf-8-sig` se padhti hai aur output safe hai.
+
+## 12. Free compute: `free-compute` skill
+
+```
+free-compute skill use karo. Task: Hindi text se 30 minute audio banana
+```
+
+1. Na pata ho to poochho: task, RAM/VRAM, ghante/hafta, 24x7 chahiye ya nahi, card hai ya nahi, data private hai ya nahi.
+2. Order: apna computer -> free notebook (batch GPU kaam) -> free VPS (24x7 CPU kaam) -> paid (sirf "yes" bolne ke baad).
+3. Limits official page se check karo; URL + date note karo.
+4. Lambi run se pehle 5 minute ka test.
+5. Checkpoints aksar save karo — free session kabhi bhi band ho sakta hai.
+6. Report: choice, backup, limit, khatam hone pe kya hoga.
+Kabhi nahi: extra accounts, crypto mining, notebook ko server banana, secrets/client data upload karna.
+
+**Limits check ki gayi 2026-12-29 ko official pages se** (free limits badalte hain — har baar dobara check karo):
+
+| Chahiye | Kahan | Limit / dhyan (2026-12-29) |
+|---|---|---|
+| GPU | Kaggle | Lagbhag 30 ghante/hafta, har hafta reset ([kaggle.com/docs/efficient-gpu-usage](https://www.kaggle.com/docs/efficient-gpu-usage)). Phone verification. December me lambi queue community reports me — khud verify karo |
+| GPU backup | Google Colab | Limit publish nahi hoti ([official FAQ](https://research.google.com/colaboratory/faq.html)); free tier runtime max 12 ghante |
+| TPU | Kaggle | 20 ghante/hafta tak, ek session me max 9 ghante ([kaggle.com/docs/tpu](https://www.kaggle.com/docs/tpu)) |
+| VPS | Oracle Always Free | AMD: 2 VM x 1/8 OCPU + 1 GB; Arm A1: 12 GB memory, 1,500 OCPU-hours + 9,000 GB-hours/month (pehle se kam). Card chahiye ([oracle.com/cloud/free](https://www.oracle.com/cloud/free/)) |
+| Chhota VPS | Google Cloud e2-micro | 1 always-free instance/month, 1 GB RAM, sirf US regions, card chahiye ([cloud.google.com/free](https://cloud.google.com/free)) |
+
+**TTS note:** Edge-TTS CPU pe chal jata hai kyunki awaaz Microsoft ki online service banati hai, GPU nahi chahiye. Wo unofficial client hai, toh commercial product ko uspe tikana risky hai. Chatterbox chahiye toh Kaggle T4 pe chalao; uska notebook chahiye toh bolo.

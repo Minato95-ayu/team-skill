@@ -14,6 +14,7 @@ Built and maintained by **Ayush Kaushik** ([@Minato95-ayu](https://github.com/Mi
 | `.agents/skills/code-check/SKILL.md` | Fast recheck of existing code: fast tools first, tests, then only flagged + changed code |
 | `.agents/skills/ui-ux/SKILL.md` | UI design + check: style, shadcn/ui, 60-30-10 colors, contrast, motion, 3D fallback |
 | `.agents/skills/deep-project/SKILL.md` | For hard or research-level projects: define, prior work, 3 approaches, riskiest test first, save learnings |
+| `.agents/skills/free-compute/SKILL.md` | Picks free CPU, GPU, TPU or VPS for a task, with current limits checked on official pages |
 | `.agents/skills/video-style-blueprint/SKILL.md` | Study reference clips frame by frame -> write `STYLE_BLUEPRINT.md` (camera, easing, lighting, pacing, hook timing, sound) once per style, reuse forever |
 | `.agents/skills/video-3d-cartoon/SKILL.md` | Make a 3D-looking cartoon video with pure code: Remotion + Three.js world, rigged characters, lip-sync, cameras, VFX, captions |
 | `.agents/skills/video-voice-sound/SKILL.md` | Human-like free voice-over (Edge-TTS / Kokoro / Chatterbox on free T4), word timings, hook-motif music, meme SFX, -14 LUFS mix |
@@ -101,6 +102,31 @@ python kb.py find leader election
 - **Knowledge sources:** free or self-bought books only (OpenStax, authors' free online books — check the license; no pirated copies), arXiv papers, official docs. Keep 5-10 good sources for the project you are working on, not "all book knowledge".
 - Save learnings as `knowledge/<topic>.md` with the source URL and date.
 
+### `free-compute` — free CPU, GPU, TPU or VPS
+
+Say: `free-compute skill use karo. Task: <your task>` — e.g. `free-compute skill use karo. Task: Hindi text se 30 minute audio banana`.
+
+1. Ask if unknown: task, RAM/VRAM needed, hours per week, must it run 24x7, is a card available, is the data private?
+2. Try in order: my own computer -> free notebook (batch GPU work) -> free VPS (24x7 CPU work) -> paid, only after you say yes.
+3. Check current limits on the official page. Note URL and date.
+4. Test with a 5 minute run before a long one.
+5. Save checkpoints often; free sessions can stop any time.
+6. Report: choice, backup, limit, what happens when it ends.
+
+Never: extra accounts, crypto mining, using a notebook as a server, or uploading secrets / client data.
+
+**Limits checked 2026-12-29 from official pages** — free-tier limits change, so re-check every time:
+
+| Need | Where | Limit / note (checked 2026-12-29) |
+|---|---|---|
+| GPU | Kaggle | ~30 hours/week, quota resets weekly ([kaggle.com/docs/efficient-gpu-usage](https://www.kaggle.com/docs/efficient-gpu-usage)). Phone verification needed. Long queues reported in December — community reports, verify yourself |
+| GPU backup | Google Colab | Limits are not published ([official FAQ](https://research.google.com/colaboratory/faq.html)); free tier runtime max 12 hours |
+| TPU | Kaggle | Up to 20 hours/week, max 9 hours in one session ([kaggle.com/docs/tpu](https://www.kaggle.com/docs/tpu)) |
+| VPS | Oracle Always Free | AMD: 2 VMs x 1/8 OCPU + 1 GB each; Arm A1: 12 GB memory, 1,500 OCPU-hours + 9,000 GB-hours/month (previously more). Card needed ([oracle.com/cloud/free](https://www.oracle.com/cloud/free/)) |
+| Small VPS | Google Cloud e2-micro | 1 always-free instance/month, 1 GB RAM, US regions only, card needed ([cloud.google.com/free](https://cloud.google.com/free)) |
+
+**TTS note:** Edge-TTS runs on CPU — Microsoft's online service makes the voice, no GPU needed. It is an unofficial client, so depending on it in a commercial product is risky. For Chatterbox, run it on a Kaggle T4 — ask if you want that notebook.
+
 ### Repos and licenses (checked 2026-12-28 via GitHub API)
 
 | Job | Repo | License / note |
@@ -146,4 +172,4 @@ Engine tested in our pilot (see `muse` project): Remotion + three.js headless re
 
 ## Status
 
-First version. The four skills (`team`, `code-check`, `ui-ux`, `deep-project`) have not been run-tested on a real project yet — start with a small one and share the errors / `report.md` to improve them. `kb.py` was tested on sample notes (`add`, `find`, rebuild after edit — passed).
+First version. The five skills (`team`, `code-check`, `ui-ux`, `deep-project`, `free-compute`) have not been run-tested on a real project yet — start with a small one and share the errors / `report.md` to improve them. `kb.py` was tested on sample notes (`add`, `find`, rebuild after edit — passed). Free-tier limits in this README were checked on official pages on 2026-12-29 and change over time.
